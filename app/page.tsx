@@ -84,8 +84,6 @@ function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
-const featured = projects[0];
-
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
@@ -101,11 +99,8 @@ export default function Home() {
           <div className="hero-intro">
             <p className="available"><span aria-hidden="true" /> Available for new opportunities</p>
             <div className="hero-id">
-              <Image src="/profile.png" alt="" width={52} height={52} priority />
-              <div>
-                <h1>Abubakar Ali Abdulle</h1>
-                <p>Software Engineer · Nairobi, Kenya</p>
-              </div>
+              <h1>Abubakar Ali Abdulle</h1>
+              <p>Software Engineer · Nairobi, Kenya</p>
             </div>
             <p className="hero-headline">
               I build practical web, mobile and backend systems <span className="dim">— from digital-government services to internal business tools.</span>
@@ -117,18 +112,9 @@ export default function Home() {
             </div>
           </div>
 
-          <Link className="hero-feature" href={`/projects/${featured.slug}`}>
-            <span className="feature-label">Featured project</span>
-            <span className="feature-shot">
-              {featured.cover && <Image src={featured.cover.src} alt={featured.cover.alt} fill priority sizes="(max-width: 960px) 90vw, 480px" />}
-            </span>
-            <span className="feature-body">
-              {featured.award && <span className="tag-won">{featured.award}</span>}
-              <strong>{featured.title}</strong>
-              <span className="feature-summary">{featured.summary}</span>
-              <span className="feature-link">Read the case study <ArrowUpRight size={16} aria-hidden="true" /></span>
-            </span>
-          </Link>
+          <figure className="hero-photo">
+            <Image src="/profile.png" alt="Portrait of Abubakar Ali Abdulle" width={440} height={550} priority sizes="(max-width: 960px) 70vw, 400px" />
+          </figure>
         </section>
 
         <div className="stack-strip section" aria-label="Technologies I use">
