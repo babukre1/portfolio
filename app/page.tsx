@@ -84,6 +84,8 @@ function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
+const featured = projects[0];
+
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return <p className="eyebrow">{children}</p>;
 }
@@ -96,24 +98,38 @@ export default function Home() {
       <main>
         {/* Hero */}
         <section className="hero section" id="home">
-          <div className="hero-top">
+          <div className="hero-intro">
             <p className="available"><span aria-hidden="true" /> Available for new opportunities</p>
-            <a className="hero-cv" href={links.cv} download>Download résumé ↓</a>
+            <div className="hero-id">
+              <Image src="/profile.png" alt="" width={52} height={52} priority />
+              <div>
+                <h1>Abubakar Ali Abdulle</h1>
+                <p>Software Engineer · Nairobi, Kenya</p>
+              </div>
+            </div>
+            <p className="hero-headline">
+              I build practical web, mobile and backend systems <span className="dim">— from digital-government services to internal business tools.</span>
+            </p>
+            <p className="hero-summary">Currently at Fiddo Technology, working on backend APIs, database design and admin interfaces for an internal ERP.</p>
+            <div className="hero-actions">
+              <a className="btn-dark" href="#projects">See my work <ArrowRight size={16} aria-hidden="true" /></a>
+              <a className="btn-light" href={links.cv} download>Download résumé</a>
+            </div>
           </div>
-          <h1>Abubakar Ali Abdulle</h1>
-          <dl className="hero-meta">
-            <div><dt>Software Engineer</dt><dd>Backend &amp; full-stack</dd></div>
-            <div><dt>Based in</dt><dd>Nairobi, Kenya</dd></div>
-            <div><dt>Currently at</dt><dd>Fiddo Technology</dd></div>
-          </dl>
-          <p className="hero-statement">
-            [I build complete software platforms — backend APIs, admin dashboards and mobile apps — <span className="dim">for public services and growing businesses.</span>]
-          </p>
-        </section>
 
-        <div className="portrait-band section">
-          <Image src="/profile.png" alt="Abubakar Ali Abdulle" width={620} height={620} priority sizes="(max-width: 760px) 90vw, 620px" />
-        </div>
+          <Link className="hero-feature" href={`/projects/${featured.slug}`}>
+            <span className="feature-label">Featured project</span>
+            <span className="feature-shot">
+              {featured.cover && <Image src={featured.cover.src} alt={featured.cover.alt} fill priority sizes="(max-width: 960px) 90vw, 480px" />}
+            </span>
+            <span className="feature-body">
+              {featured.award && <span className="tag-won">{featured.award}</span>}
+              <strong>{featured.title}</strong>
+              <span className="feature-summary">{featured.summary}</span>
+              <span className="feature-link">Read the case study <ArrowUpRight size={16} aria-hidden="true" /></span>
+            </span>
+          </Link>
+        </section>
 
         <div className="stack-strip section" aria-label="Technologies I use">
           {stack.map((t) => <span key={t}>{t}</span>)}
