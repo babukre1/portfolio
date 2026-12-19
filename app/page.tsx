@@ -1,222 +1,220 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, type Project } from "./projects/projects";
-import {
-  ArrowRight,
-  Building2,
-  CalendarDays,
-  Code2,
-  Database,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Menu,
-  Monitor,
-  Phone,
-  Server,
-  Smartphone,
-  Trophy,
-  Users,
-  Wrench,
-} from "lucide-react";
+import { SiteFooter, SiteHeader, links } from "./site-chrome";
 
-const links = {
-  github: "https://github.com/babukre1",
-  linkedin: "https://www.linkedin.com/in/abuubakarali/",
-  email: "mailto:abubakar4official@gmail.com",
-  phone: "tel:+252611602428",
-  cv: "/Abubakar-Ali-Abdulle-CV.pdf",
-};
+const stack = ["Node.js", "NestJS", "Express", "Next.js", "React", "Flutter", "PostgreSQL", "MongoDB", "Prisma", "Docker", "Kubernetes", "Python", "Go"];
 
-const navItems = ["About", "Experience", "Projects", "Achievements", "Contact"];
-
-const skills = [
-  { title: "Backend", value: "Node.js, Express, NestJS, Prisma", icon: Server },
-  { title: "Frontend", value: "React, Next.js", icon: Monitor },
-  { title: "Mobile", value: "Flutter", icon: Smartphone },
-  { title: "Databases", value: "PostgreSQL, MongoDB", icon: Database },
-  { title: "Tools", value: "Git, Docker, CI/CD, Kubernetes", icon: Wrench },
-  { title: "Programming", value: "JavaScript, Python, Golang", icon: Code2 },
+const capabilities = [
+  { area: "Backend", detail: "REST APIs, authentication, roles and the business workflows behind them.", tools: ["Node.js", "Express", "NestJS", "Prisma"] },
+  { area: "Frontend", detail: "Admin dashboards and public-facing web apps.", tools: ["React", "Next.js"] },
+  { area: "Mobile", detail: "Apps for customers, suppliers and managers on the same backend.", tools: ["Flutter"] },
+  { area: "Databases", detail: "Data models for multi-role systems with central records.", tools: ["PostgreSQL", "MongoDB"] },
+  { area: "Delivery", detail: "Version control, containers, pipelines and deployment.", tools: ["Git", "Docker", "CI/CD", "Kubernetes"] },
 ];
 
-function SkillCard({ title, value, icon: Icon }: (typeof skills)[number]) {
+const stats = [
+  { value: "2×", label: "First place, SomNOG Software Development Track" },
+  { value: String(projects.length), label: "Systems shipped, from public services to business tools" },
+  { value: "2", label: "Engineering roles, at Fiddo Technology and Tabaarak ICT" },
+  { value: "3", label: "Layers I work across: web, mobile and backend" },
+];
+
+const experience = [
+  {
+    role: "Software Engineer",
+    company: "Fiddo Technology",
+    place: "Nairobi, Kenya",
+    period: "Present",
+    points: [
+      <>Contributing to an internal Mini ERP system used to manage business operations.</>,
+      <>Building backend APIs and internal business workflows.</>,
+      <>Contributing to database design and developing administrative interfaces for internal operations.</>,
+    ],
+  },
+  {
+    role: "Software Developer Intern",
+    company: "Tabaarak ICT Solutions",
+    place: "Mogadishu, Somalia",
+    period: "6 months",
+    points: [
+      <>Built and contributed to real-world web and mobile software with the engineering team.</>,
+      <>Worked on the <Link href="/projects/somfuel">Fuel Price Tracking System</Link> across admin web, supplier app, consumer app, and backend API.</>,
+      <>Worked on the <Link href="/projects/hall-booking">Hall Booking System</Link> across admin web, manager app, customer app, and backend API.</>,
+      <>Gained hands-on experience with REST APIs, databases, authentication, deployment, and Git collaboration.</>,
+    ],
+  },
+];
+
+const awards = [
+  { year: "2025", event: "SomNOG8", detail: "Software Development Track", result: "1st place", href: "/projects/vehicle-registration" },
+  { year: "2024", event: "SomNOG7", detail: "Software Development Track", result: "1st place", href: "/projects/property-registration" },
+  { year: "2025", event: "PyCon Somalia", detail: "Conference", result: "Participant" },
+  { year: "2025", event: "MTI Institute", detail: "Hackathon", result: "Participant" },
+  { year: "2024", event: "PyCon Somalia", detail: "Conference", result: "Participant" },
+];
+
+function ProjectMedia({ project }: { project: Project }) {
+  if (project.previewPhones) {
+    return (
+      <div className="work-media phones">
+        {project.previewPhones.map((screen) => (
+          <span className="phone-frame" key={screen.src}><Image src={screen.src} alt={screen.alt} fill sizes="(max-width: 760px) 28vw, 150px" /></span>
+        ))}
+      </div>
+    );
+  }
+  if (project.cover) {
+    return (
+      <div className="work-media web">
+        <span className="web-frame"><Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 760px) 86vw, 520px" /></span>
+      </div>
+    );
+  }
   return (
-    <article className="skill-card">
-      <span className="icon-tile"><Icon size={20} /></span>
-      <div><h3>{title}</h3><p>{value}</p></div>
-    </article>
+    <div className="work-media diagram" role="img" aria-label="Admin web, manager app and customer app all use one backend API and database">
+      <div className="diagram-row">
+        <span>Admin web<small>React</small></span>
+        <span>Manager app<small>Flutter</small></span>
+        <span>Customer app<small>Flutter</small></span>
+      </div>
+      <div className="diagram-core">Backend API<small>Express · Prisma · PostgreSQL</small></div>
+    </div>
   );
 }
 
-function ProjectPreview({ project, index }: { project: Project; index: number }) {
-  const href = `/projects/${project.slug}`;
-
-  return (
-    <Link className="project-index-card" href={href} aria-label={`View ${project.title} details`}>
-      <div className="project-index-copy">
-        <p className="project-index-kicker"><span>{String(index + 1).padStart(2, "0")}</span>{project.category}{project.award && <em>{project.award}</em>}</p>
-        <h3>{project.title}</h3>
-        <p className="project-index-summary">{project.summary}</p>
-        <p className="project-index-role"><span>Role</span>{project.role}</p>
-        <p className="project-index-stack">{project.stack.slice(0, 4).join(" · ")}</p>
-        <span className="project-index-link">View project <ArrowRight size={16} /></span>
-      </div>
-      {project.previewPhones ? (
-        <div className="project-index-media phone-strip">
-          {project.previewPhones.map((screen) => (
-            <figure key={screen.src}>
-              <span className="phone-strip-frame"><Image src={screen.src} alt={screen.alt} fill sizes="(max-width: 760px) 27vw, 150px" /></span>
-              <figcaption>{screen.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      ) : project.cover ? (
-        <div className="project-index-media web-cover">
-          <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 760px) 90vw, 48vw" />
-        </div>
-      ) : (
-        <div className="project-index-media hall-preview">
-          <span>One booking system</span>
-          <div><strong>Admin web</strong><strong>Manager app</strong><strong>Customer app</strong></div>
-        </div>
-      )}
-    </Link>
-  );
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="eyebrow">{children}</p>;
 }
 
 export default function Home() {
   return (
     <div className="site-shell">
-      <header className="site-header">
-        <div className="nav-wrap">
-          <a className="brand" href="#home" aria-label="Abubakar Ali Abdulle, home">Abubakar<span>.</span></a>
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
-          </nav>
-          <a className="cv-link" href={links.cv} download>Download CV <Download size={14} /></a>
-          <details className="mobile-menu">
-            <summary aria-label="Open navigation"><Menu size={21} /></summary>
-            <nav aria-label="Mobile navigation">
-              {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`}>{item}</a>)}
-              <a href={links.cv} download>Download CV</a>
-            </nav>
-          </details>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
+        {/* Hero */}
         <section className="hero section" id="home">
-          <div className="hero-copy">
-            <p className="eyebrow">Backend · Full-stack · Mobile · Digital systems</p>
-            <h1>Abubakar Ali Abdulle</h1>
-            <p className="hero-role">Software Engineer</p>
-            <h2>Building practical web, mobile, backend, and digital systems.</h2>
-            <p className="hero-summary">Software Engineer with hands-on experience building complete platforms, backend APIs, administrative systems, and digital service workflows.</p>
-            <div className="hero-actions">
-              <a className="button primary" href="#projects">View projects <ArrowRight size={16} /></a>
-              <a className="button secondary" href={links.cv} download>Download CV <Download size={16} /></a>
-            </div>
-            <div className="social-links">
-              <a href={links.github} target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
-              <a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={15} /> LinkedIn</a>
-            </div>
+          <div className="hero-top">
+            <p className="available"><span aria-hidden="true" /> Available for new opportunities</p>
+            <a className="hero-cv" href={links.cv} download>Download résumé ↓</a>
           </div>
-          <Image className="hero-photo" src="/profile.png" alt="Abubakar Ali Abdulle" width={320} height={380} priority sizes="(max-width: 720px) 220px, 300px" />
+          <h1>Abubakar Ali Abdulle</h1>
+          <dl className="hero-meta">
+            <div><dt>Software Engineer</dt><dd>Backend &amp; full-stack</dd></div>
+            <div><dt>Based in</dt><dd>Nairobi, Kenya</dd></div>
+            <div><dt>Currently at</dt><dd>Fiddo Technology</dd></div>
+          </dl>
+          <p className="hero-statement">
+            [I build complete software platforms — backend APIs, admin dashboards and mobile apps — <span className="dim">for public services and growing businesses.</span>]
+          </p>
         </section>
 
-        <section className="section content-section about-section" id="about">
-          <div className="about-copy">
-            <SectionLabel>About me</SectionLabel>
-            <h2>Software Engineer building practical solutions.</h2>
-            <p>I&apos;m a Software Engineer focused on building practical digital systems across web, mobile, and backend platforms.</p>
-            <p>My experience includes REST APIs, administrative dashboards, mobile applications, databases, authentication, and multi-role business workflows. I have also led two award-winning digital-government projects through SomNOG.</p>
+        <div className="portrait-band section">
+          <Image src="/profile.png" alt="Abubakar Ali Abdulle" width={620} height={620} priority sizes="(max-width: 760px) 90vw, 620px" />
+        </div>
+
+        <div className="stack-strip section" aria-label="Technologies I use">
+          {stack.map((t) => <span key={t}>{t}</span>)}
+        </div>
+
+        {/* About */}
+        <section className="section about" id="about" aria-labelledby="about-title">
+          <Eyebrow>About me</Eyebrow>
+          <h2 id="about-title" className="statement">
+            I focus on building practical digital systems across web, mobile and backend, <span className="dim">and I&apos;ve led two award-winning digital-government projects through SomNOG.</span>
+          </h2>
+          <div className="stats">
+            {stats.map((s) => <div key={s.label}><strong>{s.value}</strong><span>{s.label}</span></div>)}
           </div>
-          <div className="skills-panel">
-            <SectionLabel>Technical skills</SectionLabel>
-            <div className="skills-grid">{skills.map((skill) => <SkillCard key={skill.title} {...skill} />)}</div>
-          </div>
+
+          <ol className="capabilities">
+            {capabilities.map((c, i) => (
+              <li key={c.area}>
+                <span className="cap-num">[{String(i + 1).padStart(2, "0")}]</span>
+                <div className="cap-text"><h3>{c.area}</h3><p>{c.detail}</p></div>
+                <ul className="chips">{c.tools.map((t) => <li key={t}>{t}</li>)}</ul>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section className="section content-section" id="experience">
-          <SectionHeading label="Experience" title="Work experience" description="Professional experience building real-world software and contributing to practical digital solutions." />
-          <div className="timeline">
-            <article className="timeline-row">
-              <div className="timeline-date"><strong>Present</strong><span>Nairobi, Kenya</span></div>
-              <span className="timeline-dot" />
-              <div className="experience-card">
-                <div className="experience-header">
-                  <span className="icon-tile"><Building2 size={22} /></span>
-                  <div><h3>Fiddo Technology</h3><p>Software Engineer</p></div>
-                  <div className="experience-facts"><span><CalendarDays size={15} /> Present</span><span><MapPin size={15} /> Nairobi, Kenya</span></div>
+        {/* Work */}
+        <section className="section work" id="projects" aria-labelledby="projects-title">
+          <div className="center-head">
+            <Eyebrow>Best projects</Eyebrow>
+            <h2 id="projects-title">Selected Work</h2>
+            <p>Real systems, from digital-government platforms to business tools. Open any project for screenshots and details.</p>
+          </div>
+          <div className="work-grid">
+            {projects.map((project) => (
+              <Link className="work-card" key={project.slug} href={`/projects/${project.slug}`}>
+                <ProjectMedia project={project} />
+                <div className="work-info">
+                  <h3>{project.title}</h3>
+                  <ul className="tags">
+                    {project.award && <li className="tag-won">{project.award}</li>}
+                    <li>{project.category}</li>
+                  </ul>
                 </div>
-                <ul><li>Contributing to an internal Mini ERP system used to manage business operations.</li><li>Building backend APIs and internal business workflows.</li><li>Contributing to database design and developing administrative interfaces for internal operations.</li></ul>
-              </div>
-            </article>
-            <article className="timeline-row">
-              <div className="timeline-date"><strong>6-month internship</strong><span>Mogadishu, Somalia</span></div>
-              <span className="timeline-dot" />
-              <div className="experience-card">
-                <div className="experience-header">
-                  <span className="icon-tile"><Building2 size={22} /></span>
-                  <div><h3>Tabaarak ICT Solutions</h3><p>Software Developer Intern</p></div>
-                  <div className="experience-facts"><span><CalendarDays size={15} /> 6-month internship</span><span><MapPin size={15} /> Mogadishu, Somalia</span></div>
+                <p className="work-summary">{project.summary}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section className="section experience" id="experience" aria-labelledby="experience-title">
+          <Eyebrow>Experience</Eyebrow>
+          <h2 id="experience-title" className="section-title">Where I&apos;ve <span className="dim">worked</span></h2>
+          <div className="exp-table">
+            {experience.map((job) => (
+              <article key={job.company}>
+                <div className="exp-row">
+                  <h3>{job.role}</h3>
+                  <p className="exp-company">{job.company}<span>{job.place}</span></p>
+                  <p className="exp-period">{job.period}</p>
                 </div>
-                <ul><li>Built and contributed to real-world web and mobile software with the engineering team.</li><li>Worked on the <strong>Fuel Price Tracking System</strong> across admin web, supplier app, consumer app, and backend API.</li><li>Worked on the <strong>Hall Booking System</strong> across admin web, manager app, customer app, and backend API.</li><li>Gained hands-on experience with REST APIs, databases, authentication, deployment, and Git collaboration.</li></ul>
-              </div>
-            </article>
+                <ul>{job.points.map((point, i) => <li key={i}>{point}</li>)}</ul>
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="section content-section" id="projects">
-          <SectionHeading label="Projects" title="Featured Projects" description="A selection of real-world systems I&apos;ve built, from digital-government platforms to business tools." />
-          <div className="project-list">
-            {projects.map((project, index) => <ProjectPreview key={project.slug} project={project} index={index} />)}
+        {/* Awards */}
+        <section className="section awards" id="awards" aria-labelledby="awards-title">
+          <div className="awards-intro">
+            <Eyebrow>Recognition</Eyebrow>
+            <h2 id="awards-title" className="section-title">2× First place</h2>
+            <p>Won the SomNOG Software Development Track in 2024 and 2025 with digital-government systems I led. I also take part in local conferences and hackathons.</p>
           </div>
-        </section>
-        <section className="section content-section" id="achievements">
-          <SectionHeading label="Achievements" title="Achievements" description="Recognition and participation in competitions, hackathons, and community events." />
-          <div className="achievement-list">
-            <Achievement year="2025" title="1st Place — SomNOG8 Software Development Track" description="Won 1st place in the Software Development Track at SomNOG8." winner />
-            <Achievement year="2024" title="1st Place — SomNOG7 Software Development Track" description="Won 1st place in the Software Development Track at SomNOG7." winner />
-            <Achievement year="2025" title="PyCon Somalia Participant" description="Participated in PyCon Somalia." />
-            <Achievement year="2024" title="PyCon Somalia Participant" description="Participated in PyCon Somalia." />
-            <Achievement year="2025" title="MTI Institute Hackathon Participant" description="Participated in the MTI Institute Hackathon." />
-          </div>
+          <ul className="awards-grid">
+            {awards.map((a) => {
+              const body = <><span className="award-year">{a.year}</span><strong>{a.event}</strong><span className="award-detail">{a.detail}</span><span className={a.href ? "award-result won" : "award-result"}>{a.result}</span></>;
+              return <li key={a.event + a.year}>{a.href ? <Link href={a.href}>{body}</Link> : <div>{body}</div>}</li>;
+            })}
+            <li><a className="award-cv" href={links.cv} download><span>Full history in my résumé</span><ArrowUpRight size={18} aria-hidden="true" /></a></li>
+          </ul>
         </section>
 
-        <section className="contact section" id="contact">
-          <div><SectionLabel>Contact</SectionLabel><h2>Let&apos;s connect.</h2><p>I&apos;m open to Software Engineering, Backend, Full-Stack, and digital systems opportunities.</p></div>
-          <div className="contact-details">
-            <a href={links.email}><Mail size={17} /><span><small>Email</small>abubakar4official@gmail.com</span></a>
-            <a href={links.phone}><Phone size={17} /><span><small>Phone</small>+252 611602428</span></a>
-            <a href={links.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /><span><small>LinkedIn</small>View profile</span></a>
-            <a href={links.github} target="_blank" rel="noreferrer"><Github size={17} /><span><small>GitHub</small>babukre1</span></a>
+        {/* Contact */}
+        <section className="section" id="contact" aria-labelledby="contact-title">
+          <div className="cta">
+            <h2 id="contact-title">Let&apos;s work together</h2>
+            <p>I&apos;m open to Software Engineering, Backend, Full-Stack, and digital systems opportunities. Email is the fastest way to reach me.</p>
+            <a className="btn-dark" href={links.email}>Email me <ArrowRight size={16} aria-hidden="true" /></a>
+            <ul className="cta-links">
+              <li><a href={links.email}>{links.emailText}</a></li>
+              <li><a href={links.phone}>{links.phoneText}</a></li>
+              <li><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href={links.github} target="_blank" rel="noreferrer">GitHub</a></li>
+            </ul>
           </div>
         </section>
       </main>
 
-      <footer className="site-footer section"><p>© {new Date().getFullYear()} Abubakar Ali Abdulle</p><div><a href={links.github} target="_blank" rel="noreferrer">GitHub</a><a href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></div></footer>
+      <SiteFooter />
     </div>
-  );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="section-label"><span />{children}</p>;
-}
-
-function SectionHeading({ label, title, description }: { label: string; title: string; description: string }) {
-  return <div className="section-heading"><SectionLabel>{label}</SectionLabel><h2>{title}</h2><p>{description}</p></div>;
-}
-
-function Achievement({ year, title, description, winner = false }: { year: string; title: string; description: string; winner?: boolean }) {
-  return (
-    <article className={`achievement${winner ? " winner" : ""}`}>
-      <span className="achievement-icon">{winner ? <Trophy size={22} /> : <Users size={22} />}</span>
-      <strong className="achievement-year">{year}</strong>
-      <div><h3>{title}</h3><p>{description}</p></div>
-      {winner && <span className="winner-badge">Winner</span>}
-    </article>
   );
 }

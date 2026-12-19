@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getProject, projects, type ProjectImage } from "../projects";
 import ScrollToTop from "./scroll-to-top";
+import { SiteFooter, SiteHeader } from "../../site-chrome";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -46,26 +47,16 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <div className="site-shell project-page">
       <ScrollToTop slug={slug} />
-      <header className="site-header">
-        <div className="nav-wrap">
-          <Link className="brand" href="/#home" aria-label="Abubakar Ali Abdulle, home">Abubakar<span>.</span></Link>
-          <nav className="detail-nav" aria-label="Primary navigation">
-            <Link href="/#experience">Experience</Link>
-            <Link href="/#projects">Projects</Link>
-            <Link href="/#contact">Contact</Link>
-          </nav>
-          <Link className="detail-nav-back" href="/#projects"><ArrowLeft size={15} /> All projects</Link>
-        </div>
-      </header>
+      <SiteHeader base="/" />
 
       <main className="detail-main section">
         <Link className="detail-return" href="/#projects"><ArrowLeft size={16} /> All projects</Link>
         <div className="detail-hero">
           <div className="detail-hero-copy">
-            <p className="detail-kicker"><span>{String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>{project.category}</p>
+            <p className="detail-kicker">{project.category} · Project {index + 1} of {projects.length}</p>
             <h1>{project.title}</h1>
             <p className="detail-deck">{project.summary}</p>
-            {project.award && <p className="detail-award">{project.award}</p>}
+            {project.award && <p className="detail-award">Won {project.award.replace(" · ", ", ")}</p>}
           </div>
           <aside className="detail-facts" aria-label="Project facts">
             <div><span>My role</span><strong>{project.role}</strong></div>
@@ -101,7 +92,7 @@ export default async function ProjectPage({ params }: Props) {
           <Link href={`/projects/${next.slug}`}><span>Next project</span><strong>{next.title}</strong><ArrowRight size={18} /></Link>
         </nav>
       </main>
-      <footer className="site-footer section"><p>© {new Date().getFullYear()} Abubakar Ali Abdulle</p><div><Link href="/#projects">Projects</Link><Link href="/#contact">Contact</Link></div></footer>
+      <SiteFooter base="/" />
     </div>
   );
 }
