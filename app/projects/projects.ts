@@ -74,6 +74,43 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "land-title-registry",
+    title: "Land Title Registry",
+    category: "Digital public service",
+    summary: "Digital land registration for Somalia: mapped parcel boundaries, legal approvals, ownership transfers, and verifiable title certificates.",
+    overview: [
+      "Built for the SIMAD iLab Somali 10X challenge, the Land Title Registry replaces paper-based land records with a geographic registry. Clerks draw parcel boundaries on a map of Mogadishu, surveyors verify them, and registrars approve registrations and issue title certificates.",
+      "PostGIS checks every proposed boundary for validity and overlap with protected parcels, and conflicts become disputes. Ownership history is append-only, five roles are enforced on the server, and anyone can scan a certificate's link to confirm it is the current title.",
+    ],
+    role: "Full-Stack Developer",
+    stack: ["React", "Vite", "Tailwind CSS", "Leaflet", "Node.js", "Express", "PostgreSQL", "PostGIS", "Prisma"],
+    points: [
+      "Map-based parcel registration with PostGIS overlap and area checks",
+      "Survey, registrar approval, dispute, and multi-party transfer workflows",
+      "Bilingual title certificates with public QR verification and immutable history",
+    ],
+    cover: { src: "/screenshots/land-title-registry/parcel-detail.png", alt: "Land Title Registry parcel record with boundary map and ownership history", caption: "Parcel record and boundary" },
+    sections: [
+      { label: "01 / Registry", title: "A live view of land records", description: "Staff see registry totals by status and district, then search parcels by number, owner, district, land use, or status. Each parcel shows its mapped boundary, current owners, and an immutable ownership history.", kind: "web", images: [
+        { src: "/screenshots/land-title-registry/dashboard.png", alt: "Registrar dashboard with parcel, survey, owner, and dispute totals and charts by status and district", caption: "Registrar dashboard" },
+        { src: "/screenshots/land-title-registry/parcels.png", alt: "Parcel search with filters and a table of registered parcels", caption: "Parcel search" },
+        { src: "/screenshots/land-title-registry/parcel-detail.png", alt: "Parcel detail with a boundary on the map and its ownership history", caption: "Parcel record and history" },
+      ] },
+      { label: "02 / Registration", title: "From a drawn boundary to an approved title", description: "Clerks draw a polygon or enter coordinates over existing protected parcels. The server validates geometry and overlap, surveyors verify the boundary, and registrars approve the registration. Overlapping claims open a dispute with the conflicting parcels shown on the map.", kind: "web", images: [
+        { src: "/screenshots/land-title-registry/new-parcel-map.png", alt: "Parcel registration form with a map for drawing the boundary over existing parcels", caption: "Draw the boundary" },
+        { src: "/screenshots/land-title-registry/registration-review.png", alt: "Registrar review of a verified parcel with survey evidence and boundary map", caption: "Registrar review" },
+        { src: "/screenshots/land-title-registry/dispute.png", alt: "Dispute detail showing a proposed parcel overlapping a registered parcel", caption: "Overlap dispute" },
+      ] },
+      { label: "03 / Transfers & certificates", title: "Ownership changes with every step recorded", description: "Owners start a sale, every co-owner consents, the buyer accepts, and the clerk, payment, and registrar steps follow. Approval supersedes the old certificate and issues a new one in English and Somali, which anyone can verify from its public link.", kind: "web", images: [
+        { src: "/screenshots/land-title-registry/my-parcels.png", alt: "Owner view listing their parcels and shares with a button to start a sale", caption: "Owner's parcels" },
+        { src: "/screenshots/land-title-registry/transfer-detail.png", alt: "Ownership transfer with seven completed steps and requirements", caption: "Transfer workflow" },
+        { src: "/screenshots/land-title-registry/certificate.png", alt: "Title certificate with English and Somali PDF downloads", caption: "Title certificate" },
+        { src: "/screenshots/land-title-registry/verify.png", alt: "Public verification page confirming a current certificate", caption: "Public verification" },
+      ] },
+    ],
+    links: [{ label: "View GitHub", href: "https://github.com/babukre1/Land_Title_Registry" }],
+  },
+  {
     slug: "somnog9-workshop",
     title: "SomNOG9 Workshop Platform",
     category: "Public resource platform",
